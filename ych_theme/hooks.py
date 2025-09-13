@@ -28,6 +28,8 @@ app_license = "mit"
 # app_include_css = "/assets/ych_theme/css/ych_theme.css"
 # app_include_js = "/assets/ych_theme/js/ych_theme.js"
 
+app_include_css = ["/assets/ych_theme/css/theme.css"]
+
 # include js, css files in header of web template
 # web_include_css = "/assets/ych_theme/css/ych_theme.css"
 # web_include_js = "/assets/ych_theme/js/ych_theme.js"
