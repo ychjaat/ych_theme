@@ -1,12 +1,15 @@
 /* ===== Neon Glass Theme - Brightened ===== */
 
 /* Base styles */
-body {
+body,.page-wrapper {
   font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
-   background: radial-gradient(circle at top right, #5e3a9f, #2d225d) !important;
-  color: #ffffff !important;
+  background: radial-gradient(circle at top right, #f7e9ff, #d9e4ff) !important;
+  color: #222 !important;
   font-size: 14px;
 }
+
+
+
 
 /* Scrollbars */
 ::-webkit-scrollbar { width: 8px; }
@@ -22,35 +25,29 @@ body {
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-.navbar .nav-link, .navbar a { color: #ffffff !important; font-weight: 500; }
+.navbar .nav-link, .navbar a { font-weight: 500; }
 .navbar .nav-link:hover { color: #ff00cc !important; }
+/* Breadcrumb links */
+#navbar-breadcrumbs a {
+  color: #f7e9ff !important;
+}
 
-/* Sidebar */
-.desk-sidebar, .sidebar-section, .sidebar-menu {
-  background: rgba(40, 20, 80, 0.7);
-  backdrop-filter: blur(14px);
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 12px;
+/* Breadcrumb separator (::before usually adds the “/” or “>”) */
+#navbar-breadcrumbs a::before {
+  color: #f7e9ff !important;
 }
-.sidebar-item-label {
-  color: #d0cce7;
-  font-weight: 500;
-  border-radius: 8px;
-  padding: 6px 10px;
+
+:root {
+  --right-arrow-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23f7e9ff' viewBox='0 0 24 24'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
 }
-.sidebar-item-label:hover {
-  background: linear-gradient(90deg, #ff00cc, #3333ff);
-  color: white;
-}
+
+
 
 /* Cards & Panels */
 .frappe-card, .widget, .list-sidebar, .desk-page, .list-row-container, .chart-container {
   background: rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(18px);
   border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: white;
   padding: 14px;
 }
 
@@ -74,27 +71,21 @@ body {
 }
 .btn-primary, .primary-action {
   background: linear-gradient(90deg, #ff00cc, #3333ff) !important;
-  color: white !important;
 }
 .btn-primary:hover, .primary-action:hover {
   background: linear-gradient(90deg, #ff4ecb, #4d4dff) !important;
 }
 .btn-secondary {
   background: rgba(255, 255, 255, 0.1) !important;
-  color: #ccc !important;
 }
 .btn-secondary:hover { background: rgba(255, 255, 255, 0.15) !important; }
 
 /* Inputs */
 input, textarea, select, .form-control, .like-disabled-input {
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.07) !important;
-  color: white;
   padding: 6px 12px;
 }
-input:focus, textarea:focus, select:focus {
-  outline: none;
+input:focus, textarea:focus, select:focus { 
   border-color: #ff00cc;
   box-shadow: 0 0 8px #ff00cc;
 }
@@ -102,24 +93,21 @@ input:focus, textarea:focus, select:focus {
 
 
 
-/* Headings & muted text */
-h1, h2, h3, h4, .page-title { color: white; font-weight: 600; }
-.text-muted { color: rgba(255, 255, 255, 0.65) !important; }
+
 
 /* Tooltips */
 .tooltip-content {
   background: rgba(0, 0, 0, 0.8);
-  color: white;
+
   border-radius: 6px;
 }
 
 /* Modals & Popovers */
-.modal-content, .popover {
-  background: rgba(40, 20, 80, 0.85);
+.modal-content, .popover { 
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  color: white;
+ 
 }
 
 /* Status Pills */
@@ -129,64 +117,8 @@ h1, h2, h3, h4, .page-title { color: white; font-weight: 600; }
   font-weight: 500;
   font-size: 12px;
   background: linear-gradient(90deg, #ff00cc, #3333ff);
-  color: white;
-}
 
-/* Awesomplete dropdown: neon glass */
-.awesomplete > ul {
-  position: absolute;
-  z-index: 9999;
-  background: rgba(40, 24, 80, 0.92) !important;
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.08) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
-  padding: 8px !important;
-  margin-top: 6px;
-  color: #e9e7ff !important;
 }
-.awesomplete > ul > li {
-  background: transparent !important;
-  color: #e9e7ff !important;
-  border-radius: 10px;
-  padding: 10px 12px !important;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-.awesomplete > ul > li:hover,
-.awesomplete > ul > li[aria-selected="true"] {
-  background: linear-gradient(90deg, #ff00cc 0%, #7b2cff 50%, #3333ff 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 0 18px rgba(123,44,255,0.35);
-}
-.awesomplete mark {
-  background: transparent !important;
-  color: #ff7ae6 !important;
-  font-weight: 600;
-}
-.awesomplete > ul > li + li { margin-top: 4px; }
-
-
-
-.dropdown-menu {
-  background: rgba(40, 24, 80, 0.85) !important; /* translucent purple glass */
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  padding: 6px 0;
-}
-
-.dropdown-item {
-  color: #e9e7ff !important;
-  padding: 8px 14px;
-  transition: background 0.2s ease;
-}
-.dropdown-item:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border-radius: 8px;
-}
-
 
 
 
@@ -194,67 +126,17 @@ h1, h2, h3, h4, .page-title { color: white; font-weight: 600; }
 
 
 /* Neutralize common white backgrounds */
-.overlay-sidebar, .sidebar, .dropdown-menu, .workspace-footer, .page-wrapper,
+.overlay-sidebar, .sidebar,  .workspace-footer, .page-wrapper,
 .page-container, .page-content, .layout-main, .frappe-list, .list-row-head,
 .page-head, .page-form, .form-page, .widget-head, .widget-label, .widget-title,
 .section-head, .section-body, .form-tabs-list, .result, .layout-main-section
 {
   background: transparent !important;
-  color: #e9e7ff !important;
+ 
 }
-.dropdown-item { color: #e9e7ff !important; }
+
 .dropdown-item:hover { background: rgba(255,255,255,0.08) !important; }
 
-select option {
-  background-color: rgba(40, 24, 80, 0.95) !important; 
-  color: #e9e7ff !important;
-}
-select optgroup {
-  background-color: rgba(40, 24, 80, 0.95) !important;
-  color: #e9e7ff !important;
-}
-
-
-/* Hide the browser default checkbox */
-input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  width: 18px;
-  height: 18px;
-  border: 2px solid #ff00cc;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
-  cursor: pointer;
-  position: relative;
-  vertical-align: middle;
-  transition: all 0.2s ease;
-}
-
-/* When checked, show custom neon background */
-input[type="checkbox"]:checked {
-  background: linear-gradient(90deg, #ff00cc, #3333ff);
-  border-color: #ff00cc;
-  box-shadow: 0 0 6px #ff00cc;
-}
-
-/* Create the tick mark */
-input[type="checkbox"]:checked::after {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 0px;
-  width: 5px;
-  height: 10px;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-/* Hover effect */
-input[type="checkbox"]:hover {
-  box-shadow: 0 0 8px rgba(255, 0, 204, 0.6);
-}
 
 
 
